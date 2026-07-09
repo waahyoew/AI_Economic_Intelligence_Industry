@@ -1,0 +1,549 @@
+{
+    "_meta": {
+      "version": "1.0",
+      "description": "Pemetaan industri: definisi, kata kunci, dan tingkat exposure terhadap topik ekonomi",
+      "exposure_scale": "0.0 = tidak terdampak, 0.5 = sedang, 1.0 = sangat terdampak"
+    },
+    "industries": {
+      "banking": {
+        "name": "Perbankan",
+        "description": "Bank umum, bank syariah, BPR, dan lembaga keuangan deposit",
+        "keywords": ["bank", "perbankan", "kredit", "deposito", "nim", "npl", "likuiditas", "dana pihak ketiga", "dpk", "ldr", "car"],
+        "topic_exposure": {
+          "kebijakan_moneter": 1.0,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.6,
+          "fiskal": 0.7,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 0.5,
+          "properti": 0.8,
+          "komoditas": 0.4,
+          "geopolitik": 0.6
+        }
+      },
+      "insurance": {
+        "name": "Asuransi",
+        "description": "Asuransi jiwa, asuransi umum, reasuransi",
+        "keywords": ["asuransi", "premi", "klaim", "underwriting", "reasuransi", "risk management"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.7,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.6,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.8,
+          "fiskal": 0.5,
+          "perdagangan": 0.3,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.7,
+          "komoditas": 0.4,
+          "geopolitik": 0.6
+        }
+      },
+      "asset_management": {
+        "name": "Manajemen Aset",
+        "description": "Manajer investasi, reksa dana, wealth management",
+        "keywords": ["reksa dana", "manajemen aset", "aum", "nav", "portofolio", "investasi"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.9,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 1.0,
+          "fiskal": 0.7,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 0.3,
+          "properti": 0.5,
+          "komoditas": 0.5,
+          "geopolitik": 0.8
+        }
+      },
+      "securities": {
+        "name": "Sekuritas & Investasi",
+        "description": "Perusahaan sekuritas, broker saham, investment banking",
+        "keywords": ["sekuritas", "broker", "saham", "obligasi", "underwriting", "ipo", "right issue"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.8,
+          "inflasi": 0.6,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 1.0,
+          "fiskal": 0.6,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 0.4,
+          "properti": 0.4,
+          "komoditas": 0.5,
+          "geopolitik": 0.8
+        }
+      },
+      "fintech": {
+        "name": "Fintech",
+        "description": "P2P lending, payment gateway, dompet digital, insurtech",
+        "keywords": ["fintech", "p2p lending", "pinjaman online", "payment", "dompet digital", "ovo", "gopay", "dana"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.8,
+          "inflasi": 0.6,
+          "nilai_tukar": 0.5,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.6,
+          "fiskal": 0.6,
+          "perdagangan": 0.5,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.4,
+          "komoditas": 0.3,
+          "geopolitik": 0.5
+        }
+      },
+      "multifinance": {
+        "name": "Multifinance",
+        "description": "Pembiayaan kendaraan, alat berat, consumer finance",
+        "keywords": ["multifinance", "pembiayaan", "leasing", "cicilan", "kredit kendaraan", "fidusia"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.9,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.6,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.4,
+          "fiskal": 0.5,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.3,
+          "komoditas": 0.3,
+          "geopolitik": 0.4
+        }
+      },
+      "manufacturing": {
+        "name": "Manufaktur",
+        "description": "Industri pengolahan, pabrik, produksi barang",
+        "keywords": ["manufaktur", "pabrik", "produksi", "industri pengolahan", "kapasitas produksi", "pmi"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.7,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.9,
+          "pertumbuhan_ekonomi": 0.9,
+          "pasar_modal": 0.5,
+          "fiskal": 0.6,
+          "perdagangan": 0.9,
+          "ketenagakerjaan": 0.9,
+          "properti": 0.3,
+          "komoditas": 0.9,
+          "geopolitik": 0.8
+        }
+      },
+      "fmcg": {
+        "name": "FMCG",
+        "description": "Fast Moving Consumer Goods: makanan, minuman, produk rumah tangga berputar cepat",
+        "keywords": ["fmcg", "consumer goods", "produk konsumen", "distribusi", "ritel modern", "modern trade"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.9,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.4,
+          "fiskal": 0.5,
+          "perdagangan": 0.6,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.2,
+          "komoditas": 0.8,
+          "geopolitik": 0.6
+        }
+      },
+      "consumer_goods": {
+        "name": "Barang Konsumsi",
+        "description": "Elektronik rumah tangga, pakaian, perabot, barang tahan lama",
+        "keywords": ["barang konsumsi", "elektronik", "pakaian", "furnitur", "durable goods", "consumer durables"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.6,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.9,
+          "pasar_modal": 0.4,
+          "fiskal": 0.5,
+          "perdagangan": 0.7,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.4,
+          "komoditas": 0.6,
+          "geopolitik": 0.6
+        }
+      },
+      "technology": {
+        "name": "Teknologi",
+        "description": "Software, hardware, IT services, cloud, startup teknologi",
+        "keywords": ["teknologi", "software", "cloud", "startup", "it services", "digital", "saas", "platform"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.5,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.7,
+          "fiskal": 0.5,
+          "perdagangan": 0.6,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.3,
+          "komoditas": 0.2,
+          "geopolitik": 0.7
+        }
+      },
+      "consulting": {
+        "name": "Konsultan",
+        "description": "Konsultan manajemen, strategi, keuangan, dan bisnis",
+        "keywords": ["konsultan", "advisory", "consulting", "manajemen", "strategi bisnis"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.4,
+          "nilai_tukar": 0.5,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.5,
+          "fiskal": 0.6,
+          "perdagangan": 0.5,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.3,
+          "komoditas": 0.3,
+          "geopolitik": 0.6
+        }
+      },
+      "accounting_audit": {
+        "name": "Akuntan & Audit",
+        "description": "Kantor akuntan publik, audit, perpajakan, due diligence",
+        "keywords": ["akuntan", "audit", "kap", "perpajakan", "pajak", "due diligence", "laporan keuangan"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.5,
+          "nilai_tukar": 0.5,
+          "pertumbuhan_ekonomi": 0.6,
+          "pasar_modal": 0.6,
+          "fiskal": 0.9,
+          "perdagangan": 0.5,
+          "ketenagakerjaan": 0.5,
+          "properti": 0.4,
+          "komoditas": 0.3,
+          "geopolitik": 0.4
+        }
+      },
+      "mining": {
+        "name": "Pertambangan",
+        "description": "Tambang batu bara, nikel, tembaga, bauksit, dan mineral lainnya",
+        "keywords": ["tambang", "pertambangan", "batu bara", "nikel", "tembaga", "bauksit", "mineral", "iupk", "izin tambang"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.5,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.6,
+          "fiskal": 0.7,
+          "perdagangan": 0.9,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.2,
+          "komoditas": 1.0,
+          "geopolitik": 0.8
+        }
+      },
+      "oil_gas_energy": {
+        "name": "Minyak, Gas & Energi",
+        "description": "Hulu-hilir migas, energi terbarukan, ketenagalistrikan",
+        "keywords": ["minyak", "gas", "energi", "pertamina", "pln", "lifting", "bbm", "solar", "pertamina", "ebt", "energi terbarukan"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.6,
+          "fiskal": 0.9,
+          "perdagangan": 0.8,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.2,
+          "komoditas": 1.0,
+          "geopolitik": 0.9
+        }
+      },
+      "construction": {
+        "name": "Konstruksi & Infrastruktur",
+        "description": "Kontraktor, pengembang infrastruktur, proyek pemerintah",
+        "keywords": ["konstruksi", "kontraktor", "infrastruktur", "proyek", "bumn karya", "jalan tol", "bendungan"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.8,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.9,
+          "pasar_modal": 0.5,
+          "fiskal": 0.9,
+          "perdagangan": 0.5,
+          "ketenagakerjaan": 0.8,
+          "properti": 0.8,
+          "komoditas": 0.8,
+          "geopolitik": 0.5
+        }
+      },
+      "telecommunications": {
+        "name": "Telekomunikasi",
+        "description": "Operator seluler, internet, jaringan telekomunikasi",
+        "keywords": ["telekomunikasi", "telkom", "indosat", "xl", "tri", "operator", "4g", "5g", "broadband"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.5,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.6,
+          "fiskal": 0.6,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 0.5,
+          "properti": 0.2,
+          "komoditas": 0.3,
+          "geopolitik": 0.6
+        }
+      },
+      "transportation_logistics": {
+        "name": "Transportasi & Logistik",
+        "description": "Pelayaran, truk, kereta api, logistik, pergudangan",
+        "keywords": ["logistik", "transportasi", "pengiriman", "pelayaran", "trucking", "pergudangan", "supply chain"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.8,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.4,
+          "fiskal": 0.6,
+          "perdagangan": 0.9,
+          "ketenagakerjaan": 0.8,
+          "properti": 0.2,
+          "komoditas": 0.7,
+          "geopolitik": 0.8
+        }
+      },
+      "aviation": {
+        "name": "Penerbangan & Bandara",
+        "description": "Maskapai penerbangan, bandara, ground handling, MRO",
+        "keywords": ["penerbangan", "maskapai", "bandara", "garuda", "lion air", "aviasi", "avtur", "pax"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.9,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.5,
+          "fiskal": 0.6,
+          "perdagangan": 0.6,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.2,
+          "komoditas": 0.9,
+          "geopolitik": 0.8
+        }
+      },
+      "retail_ecommerce": {
+        "name": "Retail & E-Commerce",
+        "description": "Toko ritel, supermarket, marketplace online, direct-to-consumer",
+        "keywords": ["ritel", "retail", "ecommerce", "marketplace", "tokopedia", "shopee", "supermarket", "minimarket"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.9,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.9,
+          "pasar_modal": 0.5,
+          "fiskal": 0.6,
+          "perdagangan": 0.7,
+          "ketenagakerjaan": 0.8,
+          "properti": 0.5,
+          "komoditas": 0.6,
+          "geopolitik": 0.5
+        }
+      },
+      "healthcare": {
+        "name": "Layanan Kesehatan",
+        "description": "Rumah sakit, klinik, laboratorium, alat kesehatan",
+        "keywords": ["rumah sakit", "klinik", "kesehatan", "medis", "alat kesehatan", "bpjs", "jkn"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.6,
+          "pertumbuhan_ekonomi": 0.6,
+          "pasar_modal": 0.4,
+          "fiskal": 0.8,
+          "perdagangan": 0.5,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.3,
+          "komoditas": 0.4,
+          "geopolitik": 0.5
+        }
+      },
+      "pharmaceutical": {
+        "name": "Farmasi",
+        "description": "Produsen obat, distribusi farmasi, apotek",
+        "keywords": ["farmasi", "obat", "apotek", "bahan baku obat", "api", "kimia farma", "kalbe"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.6,
+          "pasar_modal": 0.4,
+          "fiskal": 0.7,
+          "perdagangan": 0.8,
+          "ketenagakerjaan": 0.5,
+          "properti": 0.2,
+          "komoditas": 0.6,
+          "geopolitik": 0.7
+        }
+      },
+      "agriculture": {
+        "name": "Pertanian & Perkebunan",
+        "description": "Padi, jagung, sawit, karet, tebu, hortikultura, perkebunan",
+        "keywords": ["pertanian", "perkebunan", "sawit", "karet", "padi", "jagung", "hortikultura", "petani"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.9,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.3,
+          "fiskal": 0.6,
+          "perdagangan": 0.9,
+          "ketenagakerjaan": 0.8,
+          "properti": 0.2,
+          "komoditas": 1.0,
+          "geopolitik": 0.7
+        }
+      },
+      "food_beverage": {
+        "name": "Makanan & Minuman",
+        "description": "Industri F&B, restoran, katering, pengolahan pangan",
+        "keywords": ["makanan", "minuman", "f&b", "restoran", "katering", "pengolahan pangan", "snack", "beverage"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.9,
+          "nilai_tukar": 0.7,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.4,
+          "fiskal": 0.5,
+          "perdagangan": 0.7,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.3,
+          "komoditas": 0.9,
+          "geopolitik": 0.6
+        }
+      },
+      "education": {
+        "name": "Pendidikan",
+        "description": "Sekolah, universitas, lembaga kursus, edtech",
+        "keywords": ["pendidikan", "sekolah", "universitas", "edtech", "beasiswa", "ukt", "spp"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.3,
+          "inflasi": 0.6,
+          "nilai_tukar": 0.5,
+          "pertumbuhan_ekonomi": 0.6,
+          "pasar_modal": 0.3,
+          "fiskal": 0.8,
+          "perdagangan": 0.3,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.3,
+          "komoditas": 0.2,
+          "geopolitik": 0.4
+        }
+      },
+      "government": {
+        "name": "Pemerintah & BUMN",
+        "description": "Kementerian, lembaga pemerintah, BUMN strategis",
+        "keywords": ["pemerintah", "bumn", "kementerian", "anggaran", "kebijakan", "regulasi", "apbn"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.8,
+          "inflasi": 0.9,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 1.0,
+          "pasar_modal": 0.7,
+          "fiskal": 1.0,
+          "perdagangan": 0.8,
+          "ketenagakerjaan": 0.9,
+          "properti": 0.6,
+          "komoditas": 0.7,
+          "geopolitik": 0.9
+        }
+      },
+      "real_estate": {
+        "name": "Real Estate & Properti",
+        "description": "Developer properti, agen properti, kawasan industri, REIT",
+        "keywords": ["properti", "real estate", "developer", "perumahan", "apartemen", "reit", "kawasan industri"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.9,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.5,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.6,
+          "fiskal": 0.7,
+          "perdagangan": 0.3,
+          "ketenagakerjaan": 0.7,
+          "properti": 1.0,
+          "komoditas": 0.5,
+          "geopolitik": 0.4
+        }
+      },
+      "media_entertainment": {
+        "name": "Media & Hiburan",
+        "description": "TV, koran, digital media, streaming, gaming, konten kreator",
+        "keywords": ["media", "hiburan", "streaming", "konten", "iklan", "broadcast", "gaming", "digital media"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.3,
+          "inflasi": 0.5,
+          "nilai_tukar": 0.5,
+          "pertumbuhan_ekonomi": 0.7,
+          "pasar_modal": 0.4,
+          "fiskal": 0.4,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.2,
+          "komoditas": 0.2,
+          "geopolitik": 0.5
+        }
+      },
+      "hospitality_tourism": {
+        "name": "Perhotelan & Pariwisata",
+        "description": "Hotel, resort, travel agent, wisata, MICE",
+        "keywords": ["hotel", "pariwisata", "wisata", "resort", "travel", "mice", "okupansi", "adr"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.5,
+          "inflasi": 0.7,
+          "nilai_tukar": 0.8,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.4,
+          "fiskal": 0.5,
+          "perdagangan": 0.5,
+          "ketenagakerjaan": 0.7,
+          "properti": 0.5,
+          "komoditas": 0.5,
+          "geopolitik": 0.9
+        }
+      },
+      "legal_services": {
+        "name": "Layanan Hukum",
+        "description": "Firma hukum, notaris, konsultan hukum bisnis",
+        "keywords": ["hukum", "firma hukum", "notaris", "advokat", "konsultan hukum", "litigasi", "kontrak"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.3,
+          "inflasi": 0.3,
+          "nilai_tukar": 0.4,
+          "pertumbuhan_ekonomi": 0.5,
+          "pasar_modal": 0.5,
+          "fiskal": 0.7,
+          "perdagangan": 0.6,
+          "ketenagakerjaan": 0.6,
+          "properti": 0.5,
+          "komoditas": 0.3,
+          "geopolitik": 0.6
+        }
+      },
+      "human_resources": {
+        "name": "Sumber Daya Manusia",
+        "description": "Perusahaan rekrutmen, outsourcing, pelatihan, HR tech",
+        "keywords": ["sdm", "rekrutmen", "outsourcing", "pelatihan", "hr", "tenaga kerja", "staffing"],
+        "topic_exposure": {
+          "kebijakan_moneter": 0.4,
+          "inflasi": 0.5,
+          "nilai_tukar": 0.4,
+          "pertumbuhan_ekonomi": 0.8,
+          "pasar_modal": 0.3,
+          "fiskal": 0.5,
+          "perdagangan": 0.4,
+          "ketenagakerjaan": 1.0,
+          "properti": 0.2,
+          "komoditas": 0.2,
+          "geopolitik": 0.5
+        }
+      }
+    }
+  }

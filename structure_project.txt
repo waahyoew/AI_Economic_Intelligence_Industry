@@ -1,0 +1,188 @@
+AI Economic Intelligence & Industry Recommendation Platform
+developed an end-to-end AI Economic Intelligence Platform that automated the collection and analysis of Indonesian economic news from 6+ public sources, leveraging Hugging Face NLP models, sentiment analysis, topic classification, Retrieval-Augmented Generation (RAG), FAISS vector search, FastAPI, MySQL, and OpenRouter LLMs to generate explainable risk, opportunity, and strategic recommendations across 25+ industries, transforming unstructured economic information into actionable business intelligence and decision-support insights.
+
+sistem yang secara otomatis mengumpulkan berita ekonomi Indonesia dari internet, menganalisis dampaknya terhadap berbagai industri, lalu menghasilkan rekomendasi bisnis yang dapat digunakan oleh perusahaan.
+
+1. Mengambil berita ekonomi Indonesia secara otomatis dari internet (rentang 30 hari) Ketika klik tombol Scrap Data dan bisa beralih ke mode otomatis dengan klik tombol schedule, lalu atur tanggal dan jam
+2. Melakukan preprocessing, pembersihan, hapus duplikasi link dan normalisasi berita.
+3. Mengklasifikasikan tiap topik berita ekonomi.(kebijakan moneter, inflasi, nilai tukar rupiah, pasar modal, commodity, geopolitik) kelompokkan berita yang mempunyai judul yang mirip atau sama dan ambil yang terbaik
+4. Melakukan sentiment analysis terhadap setiap berita, berita 1 sentiment negative/neutral/positif,berita 2 sentiment positive/neutral/negative.
+5. dari 1 berita yang telah dilakukan sentiment, lakukan sentiment analisis tiap industry, misalnya berita topic inflasi, industry mana yang positif, industry mana yang negative, mana yang netral
+6. Mengidentifikasi dampak terhadap berbagai industri.
+6. Menghasilkan:
+   - risiko / dampak
+   - peluang
+   - rekomendasi tindakan
+7. Menyimpan seluruh histori analisis.
+8. Menampilkan dashboard interaktif.
+9. Mendukung pertanyaan natural language menggunakan LLM.
+10. Siap digunakan lintas industri.
+
+Tech stack Final
+Backend
+FastAPI
+SQLAlchemy Async
+MySQL
+Pydantic
+Repository Pattern
+Dependency Injection
+
+Data Engineering
+Google News RSS
+Feedparser
+BeautifulSoup
+Newspaper3k
+
+NLP
+Sastrawi
+NLTK
+YAKE
+Hugging Face
+Transformers
+
+GenAI
+OpenRouter
+Nemotron
+LangChain
+Sentence Transformers
+
+RAG
+multilingual-e5-small
+FAISS
+Retriever
+
+Frontend
+Streamlit
+
+Deployment
+Docker
+Docker Compose
+
+AI_Economic_Intelligence_Industry/
+│
+├── app/
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── analysis.py
+│   │   ├── chatbot.py
+│   │   ├── news.py
+│   │   └── recommendation.py
+│   │
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── config.py
+│   │   ├── constants.py
+│   │   └── logger.py
+│   │
+│   ├── database/
+│   │   ├── __init__.py
+│   │   ├── connection.py
+│   │   ├── models.py
+│   │   └── schema.sql
+│   │
+│   ├── knowledge_base/
+│   │   ├── economic_events.json
+│   │   ├── impact_rules.json
+│   │   └── industry_mapping.json
+│   │
+│   ├── repositories/
+│   │   ├── __init__.py
+│   │   ├── analysis_repository.py
+│   │   ├── article_repository.py
+│   │   └── industry_repository.py
+│   │
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── impact/
+│   │   │   ├── __init__.py
+│   │   │   ├── impact_engine.py
+│   │   │   ├── opportunity_engine.py
+│   │   │   ├── recommendation_engine.py
+│   │   │   └── risk_engine.py
+│   │   │
+│   │   ├── ingestion/
+│   │   │   ├── __init__.py
+│   │   │   ├── bi_scraper.py
+│   │   │   ├── bps_scraper.py
+│   │   │   ├── google_news_scraper.py
+│   │   │   ├── ojk_scraper.py
+│   │   │   └── rss_scraper.py
+│   │   │
+│   │   ├── llm/
+│   │   │   ├── __init__.py
+│   │   │   ├── industry_reasoning.py
+│   │   │   ├── openrouter_client.py
+│   │   │   └── prompt_templates.py
+│   │   │
+│   │   ├── nlp/
+│   │   │   ├── __init__.py
+│   │   │   ├── analysis_pipeline.py
+│   │   │   ├── keyword_extractor.py
+│   │   │   ├── sentiment_analyzer.py
+│   │   │   ├── summarizer.py
+│   │   │   └── topic_classifier.py
+│   │   │
+│   │   ├── preprocessing/
+│   │   │   ├── __init__.py
+│   │   │   ├── cleaner.py
+│   │   │   ├── language_detector.py
+│   │   │   ├── stemmer.py
+│   │   │   └── tokenizer.py
+│   │   │
+│   │   └── rag/
+│   │       ├── __init__.py
+│   │       ├── chatbot_service.py
+│   │       ├── embeddings.py
+│   │       ├── retriever.py
+│   │       └── vector_store.py
+│   │
+│   ├── utils/
+│   │   ├── __init__.py
+│   │   ├── date_utils.py
+│   │   ├── helpers.py
+│   │   └── text_utils.py
+│   │
+│   ├── __init__.py
+│   └── main.py
+│
+├── data/
+│   ├── exports/
+│   ├── processed/
+│   └── raw/
+│
+├── frontend/
+│   ├── pages/
+│   │   ├── chatbot.py
+│   │   ├── dashboard.py
+│   │   ├── industry_view.py
+│   │   └── news_feed.py
+│   │
+│   ├── vector_db/
+│   │   └── faiss_index/
+│   │
+│   └── app.py
+│
+├── logs/
+│   └── app.log
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_analysis.py
+│   ├── test_ingestion.py
+│   ├── test_preprocessing.py
+│   ├── test_recommendation.py
+│   ├── test_repository.py
+│   ├── test_scraper.py
+│   ├── test_sentiment.py
+│   └── test_topic.py
+│
+├── vector_db/
+│   └── faiss_index/
+│
+├── .env
+├── Dockerfile/
+├── README.md
+├── docker-compose.yml
+├── rangkuman AIEconomicIntelligenceIndustry.docx
+├── requirements.txt
+└── structure_project.txt

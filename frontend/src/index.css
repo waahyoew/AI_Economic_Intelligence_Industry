@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-gray-300 antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-white font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-card rounded-xl border border-border p-6 transition-all duration-200 shadow-md;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-blue-600 active:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent border border-border text-gray-300 px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-gray-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-gray-700 disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+  
+  .btn-danger {
+    @apply bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-2 rounded-lg font-medium transition-colors duration-200 hover:bg-red-500/20 hover:text-red-300 focus:outline-none focus:ring-2 focus:ring-red-500/50 disabled:opacity-50 flex items-center justify-center gap-2;
+  }
+
+  .badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-medium border;
+  }
+  
+  .badge-positive {
+    @apply bg-green-500/10 text-positive border-green-500/20;
+  }
+  
+  .badge-negative {
+    @apply bg-red-500/10 text-negative border-red-500/20;
+  }
+  
+  .badge-neutral {
+    @apply bg-amber-500/10 text-neutral border-amber-500/20;
+  }
+
+  /* Custom Scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-600;
+  }
+}

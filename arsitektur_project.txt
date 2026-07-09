@@ -1,0 +1,228 @@
+AI Economic Intelligence & Industry Recommendation Platform
+developed an end-to-end AI Economic Intelligence Platform that automated the collection and analysis of Indonesian economic news from 6+ public sources, leveraging Hugging Face NLP models, sentiment analysis, topic classification, Retrieval-Augmented Generation (RAG), FAISS vector search, FastAPI, MySQL, and OpenRouter LLMs to generate explainable risk, opportunity, and strategic recommendations across 25+ industries, transforming unstructured economic information into actionable business intelligence and decision-support insights.
+
+sistem yang secara otomatis mengumpulkan berita ekonomi Indonesia dari internet, menganalisis dampaknya terhadap berbagai industri, lalu menghasilkan rekomendasi bisnis yang dapat digunakan oleh perusahaan.
+
+1. Ketika klik tombol di dashboard, Mengambil berita ekonomi Indonesia secara otomatis dari internet (rentang 30 hari)
+2. Preprocessing cleaning, normalisasi, deduplikasi berdasarkan url dan language validation
+3. Kelompokkan berita yang membahas peristiwa ekonomi yang sama menggunakan semantic similarity. Hitung coverage score berdasarkan jumlah artikel dan jumlah sumber berita unik yang membahas peristiwa tersebut. Pilih maksimal 10 economic events dengan coverage score tertinggi untuk dianalisis lebih lanjut.
+4. Melakukan sentiment analysis terhadap setiap 10 berita, misalnya berita 1 itu sentimentnya negative/neutral/positif,berita 2 itu sentimentnya positive/neutral/negative.
+5. Untuk setiap berita yang telah diklasifikasikan dan dianalisis sentimennya, lakukan Industry Impact Assessment.
+Tentukan untuk setiap industri:
+- Impact Direction
+  (Positive / Neutral / Negative)
+- Confidence Score
+Contoh:
+Event: BI Rate Turun
+Banking:
+Negative
+Property:
+Positive
+FMCG:
+Positive
+6. Mengidentifikasi dampak,risiko, rekomendasi tindakan terhadap berbagai industri.
+7. Menyimpan seluruh histori analisis.
+8. Menampilkan dashboard interaktif.
+9. Mendukung pertanyaan natural language menggunakan LLM.
+10. Siap digunakan lintas industri.
+
+Tech stack Final
+Backend
+FastAPI
+SQLAlchemy Async
+MySQL
+Pydantic
+Repository Pattern
+Dependency Injection
+
+Data Engineering
+Google News RSS
+Feedparser
+BeautifulSoup
+Newspaper3k
+
+NLP
+Sastrawi
+NLTK
+YAKE
+Hugging Face
+Transformers
+
+GenAI
+OpenRouter
+Nemotron
+LangChain
+Sentence Transformers
+
+RAG
+multilingual-e5-small
+FAISS
+Retriever
+
+Frontend
+React.js
+Vite
+Axios
+React Router
+Recharts
+
+Deployment
+Docker
+Docker Compose
+Nginx (nanti)
+
+economic-intelligence-system/
+
+├── backend/
+│
+│   ├── app/
+│   │
+│   │   ├── main.py
+│   │
+│   │   ├── api/
+│   │   │
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── logger.py
+│   │   │   └── constants.py
+│   │
+│   │   ├── database/
+│   │   │   ├── connection.py
+│   │   │   ├── models.py
+│   │   │   └── schema.sql
+│   │
+│   │   ├── repositories/
+│   │   │   ├── article_repository.py
+│   │   │   ├── analysis_repository.py
+│   │   │   ├── impact_repository.py
+│   │   │   └── chat_repository.py
+│   │
+│   │   ├── schemas/
+│   │   │   ├── article.py
+│   │   │   ├── analysis.py
+│   │   │   ├── recommendation.py
+│   │   │   └── chat.py
+│   │
+│   │   ├── services/
+│   │   │
+│   │   ├── ingestion/
+│   │   │   ├── google_news_scraper.py
+│   │   │   ├── rss_scraper.py
+│   │   │   ├── bi_scraper.py
+│   │   │   ├── bps_scraper.py
+│   │   │   └── ojk_scraper.py
+│   │   │
+│   │   ├── preprocessing/
+│   │   │   ├── cleaner.py
+│   │   │   ├── language_detector.py
+│   │   │   ├── tokenizer.py
+│   │   │   └── stemmer.py
+│   │   │
+│   │   ├── nlp/
+│   │   │   ├── topic_classifier.py
+│   │   │   ├── sentiment_analyzer.py
+│   │   │   ├── summarizer.py
+│   │   │   └── keyword_extractor.py
+│   │   │
+│   │   ├── analysis/
+│   │   │   ├── analysis_service.py
+│   │   │   └── pipeline.py
+│   │   │
+│   │   ├── impact/
+│   │   │   ├── impact_engine.py
+│   │   │   ├── risk_engine.py
+│   │   │   ├── opportunity_engine.py
+│   │   │   └── recommendation_engine.py
+│   │   │
+│   │   ├── rag/
+│   │   │   ├── embeddings.py
+│   │   │   ├── vector_store.py
+│   │   │   ├── retriever.py
+│   │   │   └── rag_service.py
+│   │   │
+│   │   └── llm/
+│   │       ├── openrouter_client.py
+│   │       ├── prompt_templates.py
+│   │       └── industry_reasoning.py
+│   │
+│   │   ├── knowledge_base/
+│   │   │   ├── economic_events.json
+│   │   │   ├── impact_rules.json
+│   │   │   └── industry_mapping.json
+│   │
+│   │   └── utils/
+│   │       ├── helpers.py
+│   │       ├── text_utils.py
+│   │       └── date_utils.py
+│
+│   ├── tests/
+│   │   ├── test_ingestion.py
+│   │   ├── test_preprocessing.py
+│   │   ├── test_topic.py
+│   │   ├── test_sentiment.py
+│   │   ├── test_analysis.py
+│   │   └── test_recommendation.py
+│
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── .env
+│
+├── frontend/
+│
+│   ├── public/
+│
+│   ├── src/
+│   │
+│   ├── api/
+│   │   ├── articleApi.js
+│   │   ├── analysisApi.js
+│   │   ├── recommendationApi.js
+│   │   └── chatbotApi.js
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── News.jsx
+│   │   ├── Analysis.jsx
+│   │   ├── Recommendation.jsx
+│   │   └── Chatbot.jsx
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── NewsTable.jsx
+│   │   ├── SentimentChart.jsx
+│   │   ├── IndustryImpactCard.jsx
+│   │   ├── RecommendationTable.jsx
+│   │   └── ChatWindow.jsx
+│   │
+│   ├── layouts/
+│   │   └── MainLayout.jsx
+│   │
+│   ├── hooks/
+│   │   ├── useArticles.js
+│   │   ├── useAnalysis.js
+│   │   └── useChatbot.js
+│   │
+│   ├── services/
+│   │   └── axiosClient.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── vite.config.js
+│
+│   ├── package.json
+│   └── .env
+│
+├── vector_db/
+│   └── faiss_index/
+│
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── exports/
+│
+├── docker-compose.yml
+│
+└── README.md
+
+
+thr, rawat inap, laptp, kontrak berakhir diperpanjang 

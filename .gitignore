@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs
+logs/
+*.log
+
+# MS Office Temp files
+~$*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Frontend node_modules & build output (just in case)
+node_modules/
+dist/
+dist-ssr/
+*.local

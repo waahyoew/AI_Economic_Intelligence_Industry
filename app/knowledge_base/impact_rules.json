@@ -1,0 +1,708 @@
+{
+    "_meta": {
+      "version": "1.0",
+      "description": "Rules dampak: setiap kombinasi (topic, sentiment) memetakan ke impact per industri",
+      "structure": "topic → sentiment → industry → {impact_level, impact_description, risk, opportunity, recommendation, impact_score}",
+      "impact_levels": ["high", "medium", "low", "mixed"],
+      "impact_score_range": "0.0 (minimal) to 1.0 (kritis)"
+    },
+    "rules": {
+  
+      "kebijakan_moneter": {
+        "negative": {
+          "_comment": "BI Rate naik — suku bunga meningkat",
+          "banking": {
+            "impact_level": "mixed",
+            "impact_description": "Kenaikan BI Rate meningkatkan yield aset produktif namun menekan volume kredit baru",
+            "risk": "Volume kredit baru berpotensi melambat karena biaya pinjaman meningkat. NPL dapat naik jika debitur tidak mampu menanggung kenaikan cicilan kredit floating. Cost of fund meningkat jika kompetisi perebutan DPK intensif.",
+            "opportunity": "Net Interest Margin (NIM) berpotensi melebar untuk bank dengan portofolio kredit floating rate dominan. Produk tabungan dan deposito dengan bunga kompetitif menjadi daya tarik bagi nasabah baru.",
+            "recommendation": "Review dan perkuat kualitas portofolio kredit floating rate. Percepat repricing aset sebelum kompetitor. Kembangkan produk deposito kompetitif untuk meningkatkan DPK. Monitor rasio NPL sektoral secara ketat.",
+            "impact_score": 0.75
+          },
+          "insurance": {
+            "impact_level": "medium",
+            "impact_description": "Kenaikan suku bunga meningkatkan yield investasi tetapi dapat menekan nilai obligasi di portofolio",
+            "risk": "Mark-to-market portofolio obligasi menurun jika durasi portofolio panjang. Premi asuransi jiwa unit-link tertekan jika pasar modal turut melemah.",
+            "opportunity": "Reinvestasi aset jatuh tempo pada yield lebih tinggi meningkatkan pendapatan investasi jangka menengah. Produk saving plan dan endowment lebih kompetitif.",
+            "recommendation": "Perpendekan durasi portofolio obligasi untuk mitigasi risiko mark-to-market. Tingkatkan alokasi ke instrumen floating rate. Review asumsi aktuaria untuk produk savings.",
+            "impact_score": 0.55
+          },
+          "real_estate": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan suku bunga secara langsung meningkatkan beban KPR dan menekan daya beli properti",
+            "risk": "Cicilan KPR meningkat, daya beli konsumen tertekan. Volume penjualan properti berpotensi turun signifikan terutama segmen menengah-bawah. Developer dengan utang floating rate menghadapi kenaikan beban bunga.",
+            "opportunity": "Segmen pembeli tunai (cash buyer) relatif tidak terdampak. Properti komersial dengan kontrak jangka panjang memberikan pendapatan stabil.",
+            "recommendation": "Dorong skema cicilan langsung atau subsidi bunga KPR untuk mempertahankan penjualan. Evaluasi pipeline proyek baru dengan kalkulasi biaya modal yang sudah diperbarui. Perkuat marketing ke segmen affluent yang tidak bergantung pada KPR.",
+            "impact_score": 0.85
+          },
+          "multifinance": {
+            "impact_level": "high",
+            "impact_description": "Cost of fund multifinance meningkat, menekan margin dan volume pembiayaan",
+            "risk": "Cost of fund dari obligasi dan pinjaman bank meningkat. Kenaikan angsuran menekan kemampuan debitur baru. Spread antara cost of fund dan bunga kredit menyempit.",
+            "opportunity": "Segmen pembiayaan alat produktif (alat berat, kendaraan komersial) relatif lebih resilient karena berbasis kebutuhan usaha.",
+            "recommendation": "Prioritaskan pembiayaan segmen produktif dengan arus kas yang lebih predictable. Lock-in cost of fund via obligasi jangka panjang sebelum kenaikan lebih lanjut. Perkuat collection untuk menekan NPF.",
+            "impact_score": 0.80
+          },
+          "construction": {
+            "impact_level": "high",
+            "impact_description": "Proyek properti dan infrastruktur swasta melambat akibat biaya modal yang lebih tinggi",
+            "risk": "Proyek properti residensial baru terancam ditunda akibat turunnya permintaan KPR. Biaya modal proyek swasta meningkat. Pipeline proyek baru berpotensi tertunda.",
+            "opportunity": "Proyek infrastruktur pemerintah yang sudah dianggarkan di APBN relatif terlindungi dari kenaikan suku bunga.",
+            "recommendation": "Prioritaskan proyek APBN dan BUMN yang pendanaannya sudah pasti. Renegosiasi kontrak pembiayaan proyek swasta yang sedang berjalan. Efisiensi biaya operasional untuk mengimbangi kenaikan biaya modal.",
+            "impact_score": 0.75
+          },
+          "fintech": {
+            "impact_level": "medium",
+            "impact_description": "P2P lending menghadapi tekanan biaya dana dan risiko kredit lebih tinggi",
+            "risk": "Biaya pinjaman ke fintech dari bank dan investor meningkat. Tingkat kredit macet (TWP90) berpotensi naik jika debitur tertekan. Kompetisi dengan produk perbankan konvensional semakin ketat.",
+            "opportunity": "Fintech yang fokus pada segmen unbankable dan UMKM masih memiliki ruang pertumbuhan. Produk lending berbasis aset produktif lebih resilient.",
+            "recommendation": "Perkuat credit scoring dan risk assessment debitur. Diversifikasi sumber pendanaan ke investor institusional. Fokus pada segmen yang memiliki arus kas bisnis yang terukur.",
+            "impact_score": 0.60
+          },
+          "manufacturing": {
+            "impact_level": "medium",
+            "impact_description": "Biaya modal untuk ekspansi meningkat, namun permintaan industri masih bergantung pada faktor lain",
+            "risk": "Rencana ekspansi kapasitas cenderung ditunda akibat biaya pinjaman yang lebih mahal. Working capital financing menjadi lebih mahal.",
+            "opportunity": "Perusahaan manufaktur dengan neraca kuat dan kas bersih dapat memanfaatkan momentum untuk akuisisi aset atau perusahaan lebih kecil yang tertekan.",
+            "recommendation": "Evaluasi ulang rencana capex dan prioritaskan investasi dengan IRR tertinggi. Optimalkan manajemen working capital. Pertimbangkan hedging untuk eksposur suku bunga.",
+            "impact_score": 0.55
+          }
+        },
+        "positive": {
+          "_comment": "BI Rate turun — suku bunga menurun, stimulus pertumbuhan",
+          "banking": {
+            "impact_level": "mixed",
+            "impact_description": "Penurunan BI Rate mendorong penyaluran kredit namun menekan NIM",
+            "risk": "Net Interest Margin (NIM) tertekan akibat repricing aset lebih cepat dari liabilitas. Persaingan penyaluran kredit meningkat.",
+            "opportunity": "Volume kredit baru berpotensi meningkat signifikan. Biaya dana (cost of fund) menurun seiring penurunan bunga deposito. Permintaan KPR dan kredit konsumer meningkat.",
+            "recommendation": "Agresifkan target penyaluran kredit terutama segmen retail dan UMKM. Optimalkan CASA ratio untuk jaga NIM. Luncurkan produk kredit dengan bunga kompetitif untuk merebut pangsa pasar.",
+            "impact_score": 0.70
+          },
+          "real_estate": {
+            "impact_level": "high",
+            "impact_description": "Penurunan suku bunga mendorong permintaan KPR dan meningkatkan aksesibilitas properti",
+            "risk": "Potensi bubble harga properti jika penurunan bunga terlalu agresif tanpa diimbangi supply.",
+            "opportunity": "Volume penjualan properti berpotensi meningkat signifikan. Biaya pengembangan proyek baru turun. Refinancing KPR existing menjadi menarik bagi pembeli existing.",
+            "recommendation": "Percepat peluncuran proyek baru untuk memanfaatkan momentum demand. Kembangkan program KPR subsidi bunga untuk segmen menengah. Perkuat kemitraan dengan bank untuk fasilitas KPR.",
+            "impact_score": 0.80
+          },
+          "multifinance": {
+            "impact_level": "high",
+            "impact_description": "Cost of fund turun, spread melebar, volume pembiayaan meningkat",
+            "risk": "Persaingan antar perusahaan pembiayaan semakin intensif dalam perebutan debitur berkualitas.",
+            "opportunity": "Margin pembiayaan meningkat. Volume pembiayaan kendaraan bermotor dan alat berat berpotensi tumbuh. Biaya refinancing portofolio existing lebih murah.",
+            "recommendation": "Ekspansi portofolio ke segmen baru dengan profil risiko moderat. Manfaatkan momentum untuk refinancing sumber pendanaan ke bunga lebih rendah. Tingkatkan penetrasi di segmen kendaraan listrik.",
+            "impact_score": 0.80
+          }
+        },
+        "neutral": {
+          "banking": {
+            "impact_level": "low",
+            "impact_description": "BI mempertahankan suku bunga, kondisi moneter stabil",
+            "risk": "Ketidakpastian arah kebijakan dapat menunda keputusan investasi dan ekspansi kredit.",
+            "opportunity": "Stabilitas suku bunga memberikan kepastian perencanaan margin dan cost of fund.",
+            "recommendation": "Pertahankan strategi pricing yang ada. Fokus pada efisiensi operasional dan peningkatan fee-based income.",
+            "impact_score": 0.30
+          },
+          "real_estate": {
+            "impact_level": "low",
+            "impact_description": "Tidak ada perubahan signifikan pada biaya KPR",
+            "risk": "Pasar properti cenderung stagnan dalam jangka pendek.",
+            "opportunity": "Stabilitas memberikan kepastian bagi pembeli untuk mengambil keputusan.",
+            "recommendation": "Fokus pada pemasaran proyek existing dan penyelesaian pipeline yang berjalan.",
+            "impact_score": 0.25
+          }
+        }
+      },
+  
+      "inflasi": {
+        "negative": {
+          "_comment": "Inflasi naik — daya beli masyarakat tertekan",
+          "fmcg": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan inflasi menekan daya beli konsumen dan menaikkan biaya bahan baku FMCG",
+            "risk": "Volume penjualan terancam turun karena konsumen beralih ke produk lebih murah atau downtrading. Biaya bahan baku meningkat menekan margin. Trade spend ke ritel meningkat untuk mempertahankan shelf share.",
+            "opportunity": "Segmen produk private label dan ekonomi berpotensi tumbuh. Inovasi packaging lebih kecil (sachet, pouch) dapat mempertahankan affordability.",
+            "recommendation": "Luncurkan varian produk ekonomis untuk mengantisipasi downtrading. Negosiasi ulang kontrak bahan baku untuk lock-in harga. Optimalkan portfolio SKU — kurangi produk slow-moving. Perkuat distribusi di kanal modern trade yang lebih efisien.",
+            "impact_score": 0.85
+          },
+          "retail_ecommerce": {
+            "impact_level": "high",
+            "impact_description": "Inflasi menekan spending power konsumen dan menggeser pola belanja",
+            "risk": "Penjualan discretionary items (fashion, elektronik, lifestyle) berpotensi turun signifikan. Konsumen bergeser ke channel yang lebih murah. Margin tertekan akibat promosi agresif untuk mempertahankan traffic.",
+            "opportunity": "Kategori essential dan grocery relatif resilient. E-commerce dapat memanfaatkan price transparency untuk menarik pembeli yang price-sensitive.",
+            "recommendation": "Perbanyak promosi dan program loyalty di kategori essential. Optimalkan bauran produk ke kategori yang lebih recession-proof. Manfaatkan data analytics untuk personalisasi penawaran.",
+            "impact_score": 0.80
+          },
+          "food_beverage": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan harga bahan pangan menekan margin industri F&B",
+            "risk": "Biaya bahan baku utama (tepung, minyak, gula, daging) meningkat. Sulit menaikkan harga jual karena daya beli konsumen juga tertekan. Margin restoran dan katering tertekan dari dua sisi.",
+            "opportunity": "Inovasi menu dengan bahan baku lokal yang lebih terjangkau. Segmen produk premium yang kurang price-sensitive dapat dipertahankan.",
+            "recommendation": "Diversifikasi supplier bahan baku dan perbanyak alternatif bahan baku lokal. Review dan revisi menu untuk memangkas SKU dengan margin rendah. Pertimbangkan kenaikan harga bertahap disertai penjelasan ke konsumen.",
+            "impact_score": 0.80
+          },
+          "agriculture": {
+            "impact_level": "mixed",
+            "impact_description": "Petani diuntungkan dari kenaikan harga hasil panen, namun biaya produksi juga naik",
+            "risk": "Kenaikan harga pupuk, pestisida, dan BBM pertanian menekan margin petani. Intervensi pemerintah (HET, impor) berpotensi menekan harga di tingkat petani.",
+            "opportunity": "Kenaikan harga komoditas pertanian meningkatkan pendapatan petani jika biaya produksi terkendali. Pengembangan produk nilai tambah (processed food) lebih menguntungkan.",
+            "recommendation": "Dorong efisiensi penggunaan input pertanian. Kembangkan pola kemitraan dengan offtaker industri untuk kepastian harga. Manfaatkan program subsidi pupuk dan kredit usaha rakyat.",
+            "impact_score": 0.60
+          },
+          "manufacturing": {
+            "impact_level": "high",
+            "impact_description": "Biaya produksi meningkat akibat kenaikan harga bahan baku dan energi",
+            "risk": "Margin operasional tertekan akibat kenaikan biaya bahan baku, energi, dan upah. Permintaan produk manufaktur berpotensi turun akibat daya beli melemah.",
+            "opportunity": "Perusahaan dengan kontrak bahan baku jangka panjang yang sudah di-lock relatif terlindungi. Substitusi impor menjadi relevan jika harga bahan baku impor naik lebih tinggi.",
+            "recommendation": "Renegosiasi kontrak suplai bahan baku dengan mekanisme price adjustment. Evaluasi opsi hedging komoditas. Audit struktur biaya dan identifikasi peluang efisiensi produksi.",
+            "impact_score": 0.75
+          },
+          "banking": {
+            "impact_level": "medium",
+            "impact_description": "Inflasi tinggi memaksa BI menaikkan suku bunga, berdampak tidak langsung ke perbankan",
+            "risk": "Kualitas kredit debitur UMKM dan retail berpotensi memburuk akibat tekanan biaya hidup. NPL berpotensi naik.",
+            "opportunity": "Penempatan dana di instrumen berbunga tinggi menjadi lebih menguntungkan.",
+            "recommendation": "Perkuat monitoring kualitas kredit segmen retail dan UMKM. Tightening kriteria seleksi debitur baru. Tingkatkan pencadangan (CKPN) secara preventif.",
+            "impact_score": 0.60
+          }
+        },
+        "positive": {
+          "_comment": "Inflasi turun/terkendali — daya beli membaik",
+          "fmcg": {
+            "impact_level": "medium",
+            "impact_description": "Inflasi terkendali mendukung daya beli konsumen dan stabilitas biaya input",
+            "risk": "Deflasi berlebihan dapat mengindikasikan lemahnya permintaan, yang juga negatif untuk volume.",
+            "opportunity": "Stabilitas harga bahan baku memberikan kepastian margin. Konsumen lebih berani melakukan premiumisasi.",
+            "recommendation": "Manfaatkan stabilitas harga untuk investasi pada inovasi produk premium. Perkuat brand equity untuk mendukung premiumisasi.",
+            "impact_score": 0.45
+          },
+          "retail_ecommerce": {
+            "impact_level": "medium",
+            "impact_description": "Daya beli membaik mendorong konsumsi, terutama kategori non-esensial",
+            "risk": "Risiko terbatas pada kondisi inflasi terkendali.",
+            "opportunity": "Peningkatan belanja discretionary. Konsumen lebih terbuka untuk upgrade produk dan layanan premium.",
+            "recommendation": "Tingkatkan promosi produk premium dan kategori aspirasional. Perkuat program loyalty untuk meningkatkan basket size.",
+            "impact_score": 0.50
+          }
+        },
+        "neutral": {
+          "fmcg": {
+            "impact_level": "low",
+            "impact_description": "Inflasi dalam rentang target, kondisi konsumsi stabil",
+            "risk": "Tidak ada risiko signifikan dalam jangka pendek.",
+            "opportunity": "Stabilitas mendukung perencanaan bisnis jangka menengah.",
+            "recommendation": "Pertahankan strategi harga yang ada. Fokus pada efisiensi supply chain.",
+            "impact_score": 0.20
+          }
+        }
+      },
+  
+      "nilai_tukar": {
+        "negative": {
+          "_comment": "Rupiah melemah — IDR depreciation",
+          "manufacturing": {
+            "impact_level": "high",
+            "impact_description": "Pelemahan rupiah meningkatkan biaya bahan baku impor dan komponen produksi",
+            "risk": "Biaya produksi meningkat signifikan untuk manufaktur yang bergantung pada bahan baku/komponen impor. Margin tertekan jika harga jual domestik tidak bisa dinaikkan setara. Utang dalam denominasi USD meningkat beban bunganya.",
+            "opportunity": "Produk manufaktur ekspor menjadi lebih kompetitif di pasar global. Substitusi impor mendapat dorongan alami. Investor asing tertarik untuk relokasi produksi ke Indonesia.",
+            "recommendation": "Hedging eksposur valuta asing untuk input cost. Percepat negosiasi kontrak ekspor baru. Evaluasi porsi bahan baku lokal vs impor dan maksimalkan substitusi lokal. Kaji ulang pricing strategy untuk pasar domestik.",
+            "impact_score": 0.85
+          },
+          "aviation": {
+            "impact_level": "high",
+            "impact_description": "Biaya avtur, sewa pesawat, dan MRO mayoritas dalam USD — melemahnya rupiah langsung menekan biaya operasional",
+            "risk": "Biaya operasional berbasis USD (avtur, sewa pesawat, spare parts) meningkat signifikan. Margin penerbangan yang sudah tipis semakin tertekan. Sulit menaikkan tarif karena regulasi dan persaingan.",
+            "opportunity": "Penerbangan internasional ke destinasi rupiah dapat menjadi lebih murah bagi turis asing, mendorong kunjungan.",
+            "recommendation": "Percepat hedging avtur dan valuta asing. Review dan optimalkan utilisasi armada. Negosiasi ulang kontrak sewa pesawat dalam mata uang rupiah jika memungkinkan.",
+            "impact_score": 0.90
+          },
+          "pharmaceutical": {
+            "impact_level": "high",
+            "impact_description": "Sebagian besar bahan baku obat (API) diimpor — pelemahan rupiah langsung menaikkan cost of goods",
+            "risk": "Harga pokok produksi meningkat karena 70-90% API diimpor. Sulit menaikkan harga obat karena regulasi HET. Margin tertekan secara signifikan.",
+            "opportunity": "Mendorong pengembangan bahan baku obat lokal (program substitusi impor). Ekspansi ekspor produk jadi ke negara dengan mata uang lebih lemah dari USD.",
+            "recommendation": "Percepat program substitusi API impor dengan produksi lokal atau kemitraan dengan produsen API dalam negeri. Diversifikasi sourcing ke negara dengan mata uang yang lebih kompetitif. Dorong ekspansi ekspor.",
+            "impact_score": 0.80
+          },
+          "mining": {
+            "impact_level": "mixed",
+            "impact_description": "Pendapatan ekspor dalam USD meningkat dalam rupiah, namun biaya operasional juga naik",
+            "risk": "Biaya alat berat, spare parts, dan bahan bakar impor meningkat. Komponen royalti dan pajak dalam rupiah meningkat beban relatifnya.",
+            "opportunity": "Pendapatan ekspor komoditas dalam USD memberikan natural hedge. Profitabilitas dalam rupiah meningkat signifikan jika harga komoditas global stabil.",
+            "recommendation": "Manfaatkan pendapatan USD untuk membayar utang atau belanja modal berdenominasi USD. Monitor hedging ratio agar tidak over-hedge mengingat natural hedge sudah ada.",
+            "impact_score": 0.50
+          },
+          "hospitality_tourism": {
+            "impact_level": "mixed",
+            "impact_description": "Rupiah melemah mendorong wisatawan asing namun menekan biaya impor hotel",
+            "risk": "Biaya impor produk F&B premium, amenities, dan equipment hotel meningkat.",
+            "opportunity": "Indonesia menjadi destinasi yang lebih terjangkau bagi turis asing. Pendapatan hotel dalam USD atau konversi ke rupiah meningkat.",
+            "recommendation": "Perkuat marketing ke pasar wisatawan asing (China, Australia, Eropa). Negosiasi paket khusus dengan travel agent internasional. Ganti produk impor hotel dengan alternatif lokal.",
+            "impact_score": 0.55
+          }
+        },
+        "positive": {
+          "_comment": "Rupiah menguat — IDR appreciation",
+          "manufacturing": {
+            "impact_level": "medium",
+            "impact_description": "Penguatan rupiah mengurangi biaya input impor namun dapat mengurangi daya saing ekspor",
+            "risk": "Daya saing produk ekspor manufaktur berkurang. Impor bahan baku alternatif menjadi lebih murah, meningkatkan persaingan.",
+            "opportunity": "Biaya bahan baku dan komponen impor turun, margin dapat meningkat. Impor mesin dan teknologi untuk modernisasi menjadi lebih terjangkau.",
+            "recommendation": "Manfaatkan penguatan rupiah untuk import mesin dan upgrade teknologi produksi. Evaluasi kebutuhan hedging jika penguatan bersifat temporer.",
+            "impact_score": 0.50
+          },
+          "aviation": {
+            "impact_level": "high",
+            "impact_description": "Biaya operasional USD menurun dalam rupiah, margin maskapai membaik signifikan",
+            "risk": "Risiko minimal pada kondisi penguatan rupiah untuk aviation.",
+            "opportunity": "Biaya avtur, sewa pesawat, dan MRO dalam rupiah menurun. Kesempatan untuk perbaikan neraca dan pembayaran utang USD.",
+            "recommendation": "Gunakan penghematan biaya untuk reinvestasi ke peremajaan armada atau ekspansi rute. Pertimbangkan pembayaran awal (prepayment) utang berdenominasi USD.",
+            "impact_score": 0.70
+          }
+        },
+        "neutral": {
+          "manufacturing": {
+            "impact_level": "low",
+            "impact_description": "Nilai tukar stabil, kepastian perencanaan biaya produksi meningkat",
+            "risk": "Risiko minimal pada kondisi nilai tukar stabil.",
+            "opportunity": "Stabilitas nilai tukar mendukung perencanaan bisnis jangka panjang dan kontrak ekspor jangka panjang.",
+            "recommendation": "Manfaatkan stabilitas untuk menegosiasikan kontrak ekspor jangka panjang. Review kebutuhan hedging.",
+            "impact_score": 0.25
+          }
+        }
+      },
+  
+      "pertumbuhan_ekonomi": {
+        "positive": {
+          "_comment": "GDP tumbuh — ekspansi ekonomi",
+          "banking": {
+            "impact_level": "high",
+            "impact_description": "Pertumbuhan ekonomi mendorong ekspansi kredit dan peningkatan kualitas aset",
+            "risk": "Risk over-expansion — pertumbuhan kredit yang terlalu agresif dapat meningkatkan risiko kredit macet di kemudian hari.",
+            "opportunity": "Demand kredit investasi dan modal kerja meningkat. Fee-based income dari trade finance dan corporate banking tumbuh. NPL cenderung membaik.",
+            "recommendation": "Ekspansi portofolio kredit secara terukur di sektor-sektor yang tumbuh. Tingkatkan penetrasi di segmen UMKM yang ikut tumbuh. Kembangkan produk wealth management untuk nasabah yang dananya tumbuh.",
+            "impact_score": 0.80
+          },
+          "retail_ecommerce": {
+            "impact_level": "high",
+            "impact_description": "Pertumbuhan ekonomi mendorong konsumsi rumah tangga dan peningkatan belanja",
+            "risk": "Persaingan memperbutkan pangsa pasar konsumsi yang tumbuh semakin intensif.",
+            "opportunity": "Spending masyarakat meningkat di semua kategori. Premiumisasi dan upgrading produk lebih mudah dilakukan. Ekspansi gerai atau marketplace lebih viable secara finansial.",
+            "recommendation": "Percepat ekspansi ke kota-kota tier 2 dan 3 yang ikut tumbuh. Investasi pada customer experience dan loyalty program. Diversifikasi kategori produk ke segmen premium.",
+            "impact_score": 0.75
+          },
+          "construction": {
+            "impact_level": "high",
+            "impact_description": "Pertumbuhan ekonomi mendorong pembangunan infrastruktur dan proyek swasta",
+            "risk": "Kenaikan biaya material dan tenaga kerja akibat tingginya permintaan konstruksi.",
+            "opportunity": "Pipeline proyek swasta dan BUMN bertambah. Permintaan hunian dan properti komersial meningkat. Infrastruktur digital dan green building menjadi segmen baru.",
+            "recommendation": "Ekspansi kapasitas produksi dan sumber daya manusia teknis. Diversifikasi ke segmen konstruksi infrastruktur yang didorong pemerintah. Tingkatkan kemitraan strategis untuk proyek-proyek besar.",
+            "impact_score": 0.80
+          }
+        },
+        "negative": {
+          "_comment": "GDP melambat / resesi",
+          "banking": {
+            "impact_level": "high",
+            "impact_description": "Perlambatan ekonomi meningkatkan risiko kredit dan menekan pertumbuhan bisnis perbankan",
+            "risk": "NPL berpotensi meningkat di semua segmen. Demand kredit baru melambat. Fee-based income turun seiring penurunan aktivitas ekonomi. PPAP (pencadangan) harus ditingkatkan.",
+            "opportunity": "Peluang restrukturisasi kredit bermasalah. Bank dengan kecukupan modal dan likuiditas tinggi dapat mengambil alih bisnis dari bank yang lebih lemah.",
+            "recommendation": "Perkuat early warning system untuk identifikasi kredit berpotensi macet. Tingkatkan PPAP secara proaktif. Kencangkan underwriting criteria. Diversifikasi ke segmen yang lebih resilient.",
+            "impact_score": 0.85
+          },
+          "retail_ecommerce": {
+            "impact_level": "high",
+            "impact_description": "Perlambatan ekonomi menekan pengeluaran konsumen, terutama barang non-esensial",
+            "risk": "Volume penjualan turun tajam terutama untuk produk discretionary. Inventory menumpuk. Margin tertekan akibat promosi defensif. Ekspansi baru harus ditunda.",
+            "opportunity": "Konsolidasi pasar — pemain lemah keluar memberikan peluang market share bagi yang kuat. Segmen value dan ekonomis tumbuh.",
+            "recommendation": "Fokus pada kategori essential dan value. Efisiensi biaya operasional secara signifikan. Pertahankan arus kas positif sebagai prioritas utama.",
+            "impact_score": 0.85
+          }
+        },
+        "neutral": {
+          "banking": {
+            "impact_level": "low",
+            "impact_description": "Pertumbuhan ekonomi moderat, kondisi bisnis perbankan stabil",
+            "risk": "Pertumbuhan kredit cenderung stagnan sesuai pertumbuhan ekonomi.",
+            "opportunity": "Fokus pada peningkatan market share dan efisiensi.",
+            "recommendation": "Optimalkan efisiensi operasional (BOPO). Kembangkan fee-based income untuk diversifikasi revenue.",
+            "impact_score": 0.30
+          }
+        }
+      },
+  
+      "pasar_modal": {
+        "negative": {
+          "_comment": "IHSG turun, investor asing keluar",
+          "securities": {
+            "impact_level": "high",
+            "impact_description": "Pelemahan IHSG langsung menekan volume transaksi dan komisi perusahaan sekuritas",
+            "risk": "Volume transaksi turun signifikan, komisi dan fee menurun. Investor retail cenderung hold atau keluar saat market turun. Nilai portofolio proprietary menurun.",
+            "opportunity": "Pasar bearish menciptakan peluang akumulasi saham berkualitas di harga murah. Produk short-selling dan derivatif dapat menjadi alternatif revenue.",
+            "recommendation": "Kembangkan layanan investment research yang berkualitas untuk mempertahankan kepercayaan investor. Dorong produk reksa dana berbasis obligasi sebagai alternatif konservatif. Perkuat segmen institusional yang lebih stable.",
+            "impact_score": 0.90
+          },
+          "asset_management": {
+            "impact_level": "high",
+            "impact_description": "Penurunan NAV reksa dana saham menekan AUM dan pendapatan management fee",
+            "risk": "AUM reksa dana saham turun akibat penurunan NAV dan redemption investor. Management fee berkurang proporsional. Tekanan dari investor untuk performance recovery.",
+            "opportunity": "Reksa dana berbasis obligasi dan pasar uang menjadi safe haven. Peluang untuk menarik investor yang exit dari reksa dana saham ke produk fixed income.",
+            "recommendation": "Diversifikasi lineup produk ke reksa dana income dan money market. Perkuat komunikasi kepada investor tentang perspektif jangka panjang. Manfaatkan momentum untuk DCA (Dollar Cost Averaging) marketing.",
+            "impact_score": 0.85
+          },
+          "banking": {
+            "impact_level": "medium",
+            "impact_description": "Capital outflow menekan likuiditas dan nilai tukar, berimplikasi pada kondisi perbankan",
+            "risk": "Tekanan likuiditas jika terjadi capital outflow besar. Nilai tukar melemah berdampak ke debitur yang memiliki utang valas.",
+            "opportunity": "Instrumen safe haven seperti deposito dan obligasi negara menjadi lebih diminati.",
+            "recommendation": "Monitor posisi likuiditas harian secara ketat. Perkuat cadangan primer dan sekunder. Komunikasikan kondisi keuangan bank yang solid kepada nasabah.",
+            "impact_score": 0.60
+          }
+        },
+        "positive": {
+          "_comment": "IHSG naik, investor asing masuk",
+          "securities": {
+            "impact_level": "high",
+            "impact_description": "Penguatan IHSG mendorong volume transaksi dan meningkatkan pendapatan sekuritas",
+            "risk": "Euforia pasar dapat mendorong investor retail mengambil risiko berlebihan.",
+            "opportunity": "Volume transaksi dan komisi meningkat. IPO pipeline membuka peluang underwriting. AUM reksa dana saham meningkat.",
+            "recommendation": "Perkuat riset dan rekomendasi saham untuk memandu investor memanfaatkan momentum. Dorong pipeline IPO dan right issue. Ekspansi akuisisi nasabah baru yang tertarik dengan kinerja pasar.",
+            "impact_score": 0.85
+          }
+        },
+        "neutral": {
+          "securities": {
+            "impact_level": "low",
+            "impact_description": "Pasar modal bergerak sideways, volume transaksi cenderung moderat",
+            "risk": "Volume transaksi dan fee cenderung stagnan.",
+            "opportunity": "Pasar konsolidasi menciptakan peluang edukasi investor dan persiapan untuk tren berikutnya.",
+            "recommendation": "Fokus pada edukasi investor dan pengembangan produk baru. Tingkatkan efisiensi operasional.",
+            "impact_score": 0.25
+          }
+        }
+      },
+  
+      "perdagangan": {
+        "negative": {
+          "_comment": "Ekspor turun / defisit perdagangan",
+          "mining": {
+            "impact_level": "high",
+            "impact_description": "Penurunan ekspor komoditas langsung menekan pendapatan sektor pertambangan",
+            "risk": "Volume ekspor turun, pendapatan dalam USD berkurang. Harga komoditas global yang tertekan mempersempit margin. Proyek ekspansi berpotensi ditunda.",
+            "opportunity": "Momentum untuk diversifikasi ke pasar ekspor baru. Nilai tambah produk melalui hilirisasi menjadi lebih relevan.",
+            "recommendation": "Diversifikasi pasar ekspor ke negara-negara non-tradisional. Percepat program hilirisasi untuk meningkatkan nilai tambah dan harga jual. Efisiensi biaya produksi untuk mempertahankan margin.",
+            "impact_score": 0.80
+          },
+          "agriculture": {
+            "impact_level": "high",
+            "impact_description": "Penurunan ekspor komoditas agrikultur menekan harga dan pendapatan petani",
+            "risk": "Kelebihan pasokan di pasar domestik jika ekspor tidak terserap. Harga komoditas di tingkat petani turun. Revenue devisa berkurang.",
+            "opportunity": "Pengembangan pasar ekspor baru ke kawasan yang sedang tumbuh. Diversifikasi produk olahan untuk ekspor.",
+            "recommendation": "Diversifikasi pasar tujuan ekspor. Kembangkan produk agrikultur bernilai tambah tinggi. Perkuat kerja sama bilateral perdagangan dengan negara-negara potensial.",
+            "impact_score": 0.75
+          },
+          "transportation_logistics": {
+            "impact_level": "high",
+            "impact_description": "Penurunan volume perdagangan langsung menekan utilisasi logistik dan angkutan",
+            "risk": "Volume muatan ekspor-impor turun, utilisasi kapal dan kontainer berkurang. Freight rate tertekan. Pendapatan perusahaan pelayaran dan logistik menurun.",
+            "opportunity": "Pengembangan layanan logistik domestik untuk mengkompensasi penurunan ekspor.",
+            "recommendation": "Diversifikasi ke logistik domestik dan e-commerce. Efisiensi armada dan rute. Kembangkan value-added services seperti cold chain dan warehousing.",
+            "impact_score": 0.75
+          }
+        },
+        "positive": {
+          "_comment": "Ekspor naik / surplus perdagangan",
+          "mining": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan ekspor meningkatkan pendapatan dan profitabilitas sektor pertambangan",
+            "risk": "Ketergantungan pada satu atau sedikit pasar ekspor meningkatkan risiko konsentrasi.",
+            "opportunity": "Pendapatan meningkat, ruang untuk ekspansi kapasitas melebar. Devisa masuk mendukung nilai tukar rupiah.",
+            "recommendation": "Manfaatkan momentum untuk ekspansi kapasitas produksi secara terukur. Percepat investasi pada hilirisasi untuk diversifikasi produk ekspor. Jaga hubungan dengan pembeli utama.",
+            "impact_score": 0.80
+          }
+        },
+        "neutral": {
+          "transportation_logistics": {
+            "impact_level": "low",
+            "impact_description": "Volume perdagangan stabil, kondisi logistik normal",
+            "risk": "Risiko minimal pada kondisi perdagangan stabil.",
+            "opportunity": "Fokus pada efisiensi operasional dan pengembangan teknologi logistik.",
+            "recommendation": "Investasi teknologi untuk meningkatkan efisiensi dan tracking. Kembangkan layanan nilai tambah.",
+            "impact_score": 0.20
+          }
+        }
+      },
+  
+      "ketenagakerjaan": {
+        "negative": {
+          "_comment": "PHK, kenaikan pengangguran, penurunan investasi",
+          "human_resources": {
+            "impact_level": "high",
+            "impact_description": "Gelombang PHK meningkatkan supply tenaga kerja namun menekan demand jasa rekrutmen korporat",
+            "risk": "Permintaan jasa rekrutmen dari perusahaan yang melakukan PHK turun drastis. Anggaran pelatihan dan pengembangan SDM diefisiensi perusahaan.",
+            "opportunity": "Permintaan jasa outplacement dan retraining meningkat. Outsourcing tenaga kerja menjadi alternatif bagi perusahaan untuk fleksibilitas biaya.",
+            "recommendation": "Kembangkan layanan outplacement dan career transition. Perkuat produk outsourcing yang memberikan fleksibilitas biaya kepada klien. Investasikan dalam platform edukasi vokasional.",
+            "impact_score": 0.75
+          },
+          "retail_ecommerce": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan pengangguran menekan daya beli dan spending konsumen",
+            "risk": "Pengeluaran rumah tangga berkurang akibat kehilangan pendapatan. Kategori non-esensial paling terdampak. Kredit macet konsumen berpotensi meningkat.",
+            "opportunity": "Segmen value dan diskon tumbuh. Platform resale dan secondhand goods berpotensi meningkat.",
+            "recommendation": "Fokus pada kategori essential dan value. Kembangkan program cicilan dan buy now pay later untuk mempertahankan volume. Perkuat private label yang lebih terjangkau.",
+            "impact_score": 0.80
+          },
+          "banking": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan pengangguran meningkatkan risiko kredit konsumer dan UMKM",
+            "risk": "NPL kredit konsumer (KTA, kartu kredit, KKB) berpotensi naik. Debitur UMKM yang karyawannya di-PHK menghadapi tekanan cash flow. Demand kredit baru melemah.",
+            "opportunity": "Produk kredit modal kerja untuk UMKM yang beradaptasi dengan kondisi baru.",
+            "recommendation": "Perkuat collection dan restrukturisasi kredit proaktif. Tingkatkan PPAP. Monitor sektor-sektor yang melakukan PHK secara intensif.",
+            "impact_score": 0.75
+          }
+        },
+        "positive": {
+          "_comment": "FDI meningkat, investasi masuk, lapangan kerja bertambah",
+          "human_resources": {
+            "impact_level": "high",
+            "impact_description": "Masuknya investasi baru menciptakan permintaan tenaga kerja dan jasa rekrutmen",
+            "risk": "Kekurangan tenaga kerja terampil jika demand lebih cepat dari supply.",
+            "opportunity": "Demand rekrutmen meningkat dari investor baru. Pelatihan dan upskilling menjadi kebutuhan mendesak. Outsourcing SDM untuk proyek-proyek baru meningkat.",
+            "recommendation": "Perkuat database talent pool di sektor yang menarik investasi (manufaktur, teknologi). Kembangkan program training cepat untuk skills yang dibutuhkan. Buka kantor di lokasi kawasan industri baru.",
+            "impact_score": 0.80
+          },
+          "construction": {
+            "impact_level": "high",
+            "impact_description": "Investasi baru mendorong pembangunan pabrik, gudang, dan fasilitas industri",
+            "risk": "Kenaikan biaya tenaga kerja dan material akibat tingginya permintaan.",
+            "opportunity": "Pipeline proyek konstruksi industri meningkat. Demand kawasan industri dan pergudangan naik.",
+            "recommendation": "Ekspansi kapasitas kontraktor untuk menyerap proyek FDI. Perkuat kemitraan dengan developer kawasan industri.",
+            "impact_score": 0.75
+          }
+        },
+        "neutral": {
+          "human_resources": {
+            "impact_level": "low",
+            "impact_description": "Kondisi ketenagakerjaan stabil, permintaan rekrutmen normal",
+            "risk": "Risiko minimal pada kondisi ketenagakerjaan stabil.",
+            "opportunity": "Fokus pada pengembangan layanan bernilai tambah tinggi.",
+            "recommendation": "Investasikan pada teknologi HR dan AI recruiting untuk efisiensi.",
+            "impact_score": 0.20
+          }
+        }
+      },
+  
+      "komoditas": {
+        "negative": {
+          "_comment": "Harga komoditas turun (batu bara, nikel, CPO, minyak)",
+          "mining": {
+            "impact_level": "high",
+            "impact_description": "Penurunan harga komoditas langsung menekan pendapatan dan profitabilitas pertambangan",
+            "risk": "Revenue turun signifikan akibat harga jual lebih rendah. Proyek dengan biaya produksi tinggi (high-cost mines) tidak ekonomis. Investasi baru tertunda. Tekanan untuk efisiensi tenaga kerja.",
+            "opportunity": "Konsolidasi industri — perusahaan efisien dapat mengakuisisi aset bermasalah. Momentum review dan efisiensi biaya operasional.",
+            "recommendation": "Efisiensi biaya produksi secara agresif. Tunda proyek baru dengan IRR di bawah threshold. Diversifikasi ke komoditas lain atau hilirisasi. Jaga posisi likuiditas.",
+            "impact_score": 0.95
+          },
+          "oil_gas_energy": {
+            "impact_level": "high",
+            "impact_description": "Penurunan harga minyak/gas menekan pendapatan migas dan royalti pemerintah",
+            "risk": "Revenue KKKS (Kontraktor Kontrak Kerja Sama) turun. Keekonomian sumur marginal memburuk. Investasi eksplorasi cenderung dikurangi.",
+            "opportunity": "Harga BBM subsidi lebih ringan bebannya ke APBN. Industri downstream pengguna energi diuntungkan dari biaya energi lebih murah.",
+            "recommendation": "Optimasi biaya lifting dan produksi. Fokus pada sumur-sumur produktif berbiaya rendah. Evaluasi keekonomian proyek eksplorasi baru.",
+            "impact_score": 0.90
+          },
+          "agriculture": {
+            "impact_level": "high",
+            "impact_description": "Penurunan harga CPO dan komoditas pertanian menekan pendapatan petani dan perusahaan perkebunan",
+            "risk": "Harga jual CPO turun menekan margin perusahaan sawit dan pendapatan petani. Pelemahan harga karet dan komoditas lain berimbas ke kesejahteraan petani.",
+            "opportunity": "Mendorong diversifikasi produk olahan berbasis CPO untuk nilai tambah lebih tinggi.",
+            "recommendation": "Tingkatkan efisiensi produksi dan pengelolaan kebun. Dorong hilirisasi dan diversifikasi produk turunan CPO. Manfaatkan program bantuan pemerintah untuk petani kecil.",
+            "impact_score": 0.85
+          }
+        },
+        "positive": {
+          "_comment": "Harga komoditas naik",
+          "mining": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan harga komoditas meningkatkan revenue dan margin pertambangan",
+            "risk": "Over-investment saat harga tinggi dapat menciptakan kelebihan kapasitas di kemudian hari. Tekanan windfall tax dari pemerintah.",
+            "opportunity": "Profitabilitas meningkat signifikan. Ruang untuk ekspansi kapasitas, eksplorasi baru, dan hilirisasi terbuka lebar. Neraca keuangan menguat.",
+            "recommendation": "Manfaatkan windfall untuk investasi hilirisasi bernilai tambah tinggi. Perkuat cadangan kas untuk menghadapi siklus harga turun. Percepat proyek ekspansi yang sudah dalam pipeline.",
+            "impact_score": 0.90
+          },
+          "oil_gas_energy": {
+            "impact_level": "high",
+            "impact_description": "Kenaikan harga minyak meningkatkan pendapatan hulu namun membebani subsidi BBM",
+            "risk": "Beban subsidi BBM di APBN meningkat jika pemerintah tidak menaikkan harga BBM. Tekanan inflasi dari harga energi yang lebih tinggi.",
+            "opportunity": "Revenue KKKS meningkat. Keekonomian pengembangan sumur baru membaik. Investasi sektor energi terbarukan menjadi lebih kompetitif secara biaya.",
+            "recommendation": "Percepat proyek pengembangan lapangan yang sebelumnya tidak ekonomis. Manfaatkan revenue untuk investasi transisi energi. Kelola ekspektasi terhadap potensi regulasi windfall tax.",
+            "impact_score": 0.85
+          }
+        },
+        "neutral": {
+          "mining": {
+            "impact_level": "low",
+            "impact_description": "Harga komoditas stabil, kondisi operasional normal",
+            "risk": "Risiko minimal pada kondisi harga stabil.",
+            "opportunity": "Fokus pada efisiensi dan perencanaan jangka panjang.",
+            "recommendation": "Investasikan pada teknologi pertambangan yang lebih efisien. Kembangkan kemampuan hilirisasi.",
+            "impact_score": 0.25
+          }
+        }
+      },
+  
+      "geopolitik": {
+        "negative": {
+          "_comment": "Konflik, perang dagang, ketegangan global",
+          "manufacturing": {
+            "impact_level": "high",
+            "impact_description": "Gangguan rantai pasok global akibat konflik geopolitik meningkatkan biaya dan ketidakpastian",
+            "risk": "Rantai pasok terganggu, komponen impor sulit atau mahal. Ketidakpastian global menghambat keputusan investasi. Biaya logistik internasional meningkat.",
+            "opportunity": "Indonesia dapat menjadi alternatif lokasi manufacturing bagi perusahaan yang melakukan China+1 strategy. FDI manufaktur berpotensi meningkat.",
+            "recommendation": "Diversifikasi supplier ke multiple negara untuk resilience supply chain. Manfaatkan peluang China+1 strategy dengan mempromosikan kapasitas manufaktur Indonesia. Tingkatkan stok buffer inventory untuk komponen kritis.",
+            "impact_score": 0.75
+          },
+          "oil_gas_energy": {
+            "impact_level": "high",
+            "impact_description": "Konflik di kawasan produsen minyak mengguncang pasokan dan harga energi global",
+            "risk": "Volatilitas harga minyak meningkat drastis. Pasokan BBM berpotensi terganggu. Biaya subsidi energi membengkak jika harga global melonjak.",
+            "opportunity": "Indonesia sebagai net oil importer dapat mengamankan pasokan jangka panjang. Dorongan percepatan transisi ke energi terbarukan.",
+            "recommendation": "Diversifikasi sumber impor minyak ke negara yang tidak terdampak konflik. Percepat pengembangan energi terbarukan untuk mengurangi ketergantungan impor migas. Kelola stok BBM strategis.",
+            "impact_score": 0.85
+          },
+          "hospitality_tourism": {
+            "impact_level": "high",
+            "impact_description": "Ketegangan geopolitik menurunkan kepercayaan wisatawan internasional dan konektivitas penerbangan",
+            "risk": "Penurunan jumlah wisatawan asing akibat kekhawatiran keamanan dan pembatasan perjalanan. Cancelation booking meningkat. Konektivitas penerbangan terganggu jika ruang udara ditutup.",
+            "opportunity": "Wisata domestik dapat mengkompensasi sebagian penurunan wisatawan asing. Destinasi yang aman dan stabil menjadi pilihan utama wisatawan internasional yang masih aktif.",
+            "recommendation": "Perkuat promosi wisata domestik. Tingkatkan standar keamanan dan komunikasi krisis. Diversifikasi pasar sumber wisatawan ke negara-negara yang tidak terdampak konflik.",
+            "impact_score": 0.80
+          },
+          "technology": {
+            "impact_level": "medium",
+            "impact_description": "Perang dagang teknologi membatasi akses ke chip, software, dan ekosistem teknologi global",
+            "risk": "Pembatasan ekspor chip dan teknologi AS-China berdampak pada rantai pasok global. Akses ke platform cloud dan SaaS internasional berpotensi terganggu.",
+            "opportunity": "Mendorong pengembangan teknologi lokal dan ekosistem digital Indonesia. Peluang kemitraan dengan perusahaan teknologi yang mencari alternatif pasar.",
+            "recommendation": "Diversifikasi dependency pada teknologi dari satu negara tertentu. Investasikan pada pengembangan kemampuan teknologi lokal. Perkuat kebijakan data sovereignty.",
+            "impact_score": 0.65
+          }
+        },
+        "positive": {
+          "_comment": "Normalisasi hubungan, penurunan ketegangan",
+          "manufacturing": {
+            "impact_level": "medium",
+            "impact_description": "Normalisasi geopolitik memulihkan rantai pasok dan kepercayaan investor",
+            "risk": "Risiko minimal pada kondisi geopolitik yang membaik.",
+            "opportunity": "Rantai pasok kembali normal, biaya logistik turun. Investasi FDI berpotensi meningkat. Perdagangan internasional kembali lancar.",
+            "recommendation": "Manfaatkan normalisasi untuk memperpanjang dan mengamankan kontrak suplai jangka panjang. Ekspansi kapasitas untuk memenuhi permintaan yang tertahan.",
+            "impact_score": 0.55
+          }
+        },
+        "neutral": {
+          "technology": {
+            "impact_level": "low",
+            "impact_description": "Kondisi geopolitik stabil, akses teknologi global normal",
+            "risk": "Risiko minimal pada kondisi geopolitik stabil.",
+            "opportunity": "Fokus pada inovasi dan pengembangan produk.",
+            "recommendation": "Investasikan pada R&D dan pengembangan kapabilitas digital.",
+            "impact_score": 0.20
+          }
+        }
+      },
+  
+      "fiskal": {
+        "negative": {
+          "_comment": "Defisit APBN melebar, utang pemerintah naik",
+          "construction": {
+            "impact_level": "high",
+            "impact_description": "Pelebaran defisit APBN berpotensi memotong anggaran infrastruktur pemerintah",
+            "risk": "Proyek infrastruktur APBN berpotensi diperlambat atau dikurangi. Pembayaran dari pemerintah ke kontraktor berisiko terlambat. BUMN karya menghadapi tekanan likuiditas.",
+            "opportunity": "Skema KPBU (Kerjasama Pemerintah dan Badan Usaha) menjadi alternatif pendanaan infrastruktur yang didorong.",
+            "recommendation": "Diversifikasi ke proyek swasta dan KPBU. Perkuat manajemen piutang dan arus kas. Waspadai risiko proyek pemerintah yang tertunda.",
+            "impact_score": 0.80
+          },
+          "government": {
+            "impact_level": "high",
+            "impact_description": "Konsolidasi fiskal memaksa efisiensi belanja dan prioritisasi ulang program",
+            "risk": "Pemotongan anggaran di kementerian dan lembaga. Program sosial dan subsidi berpotensi dikurangi. BUMN harus lebih mandiri secara finansial.",
+            "opportunity": "Mendorong efisiensi dan digitalisasi pemerintahan. PPP dan privatisasi menjadi relevan.",
+            "recommendation": "Identifikasi program prioritas yang tetap perlu dipertahankan. Percepat implementasi efisiensi birokrasi melalui digitalisasi. Evaluasi skema pendanaan alternatif.",
+            "impact_score": 0.80
+          },
+          "accounting_audit": {
+            "impact_level": "medium",
+            "impact_description": "Peningkatan belanja pemerintah dalam situasi fiskal ketat meningkatkan kebutuhan audit",
+            "risk": "Tekanan pada anggaran konsultasi dan audit pemerintah.",
+            "opportunity": "Peningkatan permintaan audit kepatuhan, forensik, dan investigasi penggunaan anggaran negara.",
+            "recommendation": "Perkuat layanan audit sektor publik. Kembangkan kapabilitas forensic accounting.",
+            "impact_score": 0.55
+          }
+        },
+        "positive": {
+          "_comment": "Surplus APBN / konsolidasi fiskal membaik",
+          "construction": {
+            "impact_level": "high",
+            "impact_description": "Perbaikan fiskal memberikan ruang untuk percepatan investasi infrastruktur",
+            "risk": "Risiko minimal pada kondisi fiskal yang membaik.",
+            "opportunity": "Pipeline proyek infrastruktur pemerintah bertambah. Anggaran APBN untuk belanja modal meningkat.",
+            "recommendation": "Perkuat posisi untuk mengikuti tender proyek pemerintah. Investasi pada kemampuan teknis dan kapasitas untuk proyek berskala besar.",
+            "impact_score": 0.75
+          }
+        },
+        "neutral": {
+          "government": {
+            "impact_level": "low",
+            "impact_description": "Kondisi fiskal stabil, program pemerintah berjalan normal",
+            "risk": "Risiko minimal pada kondisi fiskal yang stabil.",
+            "opportunity": "Fokus pada implementasi program yang sudah direncanakan.",
+            "recommendation": "Pastikan penyerapan anggaran optimal dan tepat sasaran.",
+            "impact_score": 0.20
+          }
+        }
+      },
+  
+      "properti": {
+        "negative": {
+          "_comment": "Kredit properti melambat, penjualan rumah turun",
+          "real_estate": {
+            "impact_level": "high",
+            "impact_description": "Perlambatan kredit properti langsung berdampak pada volume penjualan developer",
+            "risk": "Volume penjualan turun, terutama segmen yang bergantung pada KPR. Inventory rumah tidak terjual menumpuk. Cash flow developer tertekan. Proyek baru sulit diluncurkan.",
+            "opportunity": "Properti komersial sewa jangka panjang memberikan arus kas stabil. Segmen affordable housing dengan skema subsidi lebih resilient.",
+            "recommendation": "Fokus pada segmen yang didukung program FLPP dan KPR bersubsidi. Tawarkan skema cicilan langsung developer untuk menghindari ketergantungan KPR. Tunda launching proyek baru hingga kondisi membaik.",
+            "impact_score": 0.90
+          },
+          "banking": {
+            "impact_level": "medium",
+            "impact_description": "Perlambatan KPR menekan pertumbuhan kredit retail perbankan",
+            "risk": "Target pertumbuhan KPR sulit dicapai. Kualitas KPR existing perlu dipantau lebih ketat.",
+            "opportunity": "Pengembangan produk kredit konstruksi untuk developer sebagai alternatif.",
+            "recommendation": "Perkuat monitoring kualitas portofolio KPR. Kembangkan program restrukturisasi bagi debitur yang mengalami kesulitan.",
+            "impact_score": 0.60
+          }
+        },
+        "positive": {
+          "_comment": "Kredit properti tumbuh, penjualan properti meningkat",
+          "real_estate": {
+            "impact_level": "high",
+            "impact_description": "Pertumbuhan kredit properti mendorong peningkatan penjualan dan pengembangan proyek baru",
+            "risk": "Risiko bubble harga properti jika pertumbuhan tidak diimbangi fundamental.",
+            "opportunity": "Volume penjualan meningkat, ruang untuk meluncurkan proyek baru terbuka. Harga jual berpotensi meningkat.",
+            "recommendation": "Percepat peluncuran proyek baru, terutama segmen yang paling diminati. Perkuat kapasitas penjualan dan marketing. Diversifikasi produk ke segmen yang belum terlayani.",
+            "impact_score": 0.85
+          }
+        },
+        "neutral": {
+          "real_estate": {
+            "impact_level": "low",
+            "impact_description": "Kondisi properti stabil, penjualan berjalan normal",
+            "risk": "Pertumbuhan penjualan properti cenderung stagnan.",
+            "opportunity": "Fokus pada efisiensi dan kualitas produk.",
+            "recommendation": "Optimalkan penjualan inventory yang ada sebelum meluncurkan proyek baru.",
+            "impact_score": 0.25
+          }
+        }
+      }
+    }
+  }

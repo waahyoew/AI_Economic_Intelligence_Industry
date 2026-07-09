@@ -1,0 +1,159 @@
+{
+    "_meta": {
+      "version": "1.0",
+      "description": "Template event ekonomi Indonesia historis sebagai referensi konteks untuk LLM reasoning",
+      "usage": "Digunakan oleh industry_reasoning.py sebagai few-shot examples dan konteks historis"
+    },
+    "events": [
+      {
+        "id": "bi_rate_hike_2022",
+        "topic": "kebijakan_moneter",
+        "sentiment": "negative",
+        "title": "Bank Indonesia Naikkan BI Rate 225bps Sepanjang 2022",
+        "description": "Bank Indonesia menaikkan BI 7-Day Reverse Repo Rate (BI7DRR) secara agresif sebesar total 225 basis poin sepanjang 2022, dari 3,50% menjadi 5,75%, sebagai respons terhadap inflasi global dan pelemahan rupiah.",
+        "context": "Inflasi Indonesia mencapai 5,95% pada September 2022 (tertinggi dalam 7 tahun). Fed Funds Rate AS juga naik agresif 425bps mendorong capital outflow dari EM.",
+        "key_impacts": {
+          "banking": "NIM perbankan sempat tertekan, namun secara keseluruhan bank besar mampu menjaga profitabilitas. NPL masih terkendali.",
+          "real_estate": "Volume KPR melambat di semester 2 2022. Beberapa developer menunda launching proyek baru.",
+          "multifinance": "Biaya dana meningkat namun masih dapat dikelola. Volume pembiayaan kendaraan masih tumbuh karena normalisasi pasca-pandemi.",
+          "manufacturing": "Biaya modal ekspansi meningkat, beberapa proyek greenfield ditunda."
+        },
+        "lessons": "Kenaikan BI Rate yang terukur dan terkomunikasikan dengan baik masih dapat dikelola oleh sektor keuangan. Kuncinya adalah ekspektasi pasar yang terjangkar dengan baik."
+      },
+      {
+        "id": "inflation_spike_2022",
+        "topic": "inflasi",
+        "sentiment": "negative",
+        "title": "Inflasi Indonesia Naik ke 5,95% — Tertinggi Sejak 2015",
+        "description": "Inflasi IHK Indonesia melonjak ke 5,95% YoY pada September 2022, didorong oleh kenaikan harga energi global, gangguan rantai pasok pasca-COVID, dan kenaikan harga BBM subsidi.",
+        "context": "Harga minyak global sempat menyentuh USD 120/barel di tengah konflik Rusia-Ukraina. Kenaikan harga gandum global berdampak ke harga pangan Indonesia.",
+        "key_impacts": {
+          "fmcg": "Biaya input naik signifikan. Beberapa perusahaan FMCG terpaksa menaikkan harga jual 5-15%.",
+          "food_beverage": "Margin restoran tertekan dari dua sisi: kenaikan biaya bahan baku dan penurunan frekuensi kunjungan.",
+          "retail_ecommerce": "Penjualan kategori discretionary turun, namun kategori grocery masih tumbuh.",
+          "agriculture": "Petani padi dan sayuran diuntungkan dari kenaikan harga, namun biaya pupuk dan solar juga naik."
+        },
+        "lessons": "Inflasi yang dipicu supply-side lebih sulit dikendalikan dengan kebijakan moneter semata. Perlu koordinasi dengan kebijakan fiskal (subsidi, HET)."
+      },
+      {
+        "id": "rupiah_depreciation_2023",
+        "topic": "nilai_tukar",
+        "sentiment": "negative",
+        "title": "Rupiah Melemah ke Rp16.000/USD Akibat Fed Hawkish",
+        "description": "Rupiah melemah ke level Rp15.900–16.200 per dolar AS pada Oktober 2023, akibat sikap hawkish Fed Reserve yang mempertahankan suku bunga tinggi lebih lama.",
+        "context": "Federal Reserve mempertahankan FFR di 5,25–5,50% selama 2023. Capital outflow dari negara berkembang termasuk Indonesia cukup signifikan.",
+        "key_impacts": {
+          "manufacturing": "Biaya bahan baku impor naik 10-15%. Industri yang bergantung pada komponen impor sangat terdampak.",
+          "aviation": "Biaya avtur dan sewa pesawat dalam USD meningkat. Lion Air dan Garuda meningkatkan fuel surcharge.",
+          "pharmaceutical": "Harga bahan baku obat (API) naik karena 70% masih diimpor. Margin farmasi tertekan.",
+          "mining": "Pendapatan ekspor dalam USD meningkat nilainya dalam rupiah, sehingga sektor ini diuntungkan."
+        },
+        "lessons": "Sektor dengan eksposur USD di sisi biaya (aviation, pharma, manufaktur) sangat rentan terhadap depresiasi. Natural hedge ada pada sektor komoditas ekspor."
+      },
+      {
+        "id": "ihsg_downturn_2020",
+        "topic": "pasar_modal",
+        "sentiment": "negative",
+        "title": "IHSG Anjlok 38% — Dampak Pandemi COVID-19",
+        "description": "IHSG turun dari 6.299 di awal 2020 ke titik terendah 3.937 pada Maret 2020, penurunan terbesar sejak krisis 2008. Investor asing net sell Rp 47 triliun dalam satu bulan.",
+        "context": "Pandemi COVID-19 memicu kepanikan global. Lockdown dan PSBB domestik melumpuhkan aktivitas ekonomi.",
+        "key_impacts": {
+          "securities": "Volume transaksi justru naik akibat volatilitas tinggi, namun nilai portofolio investor turun drastis.",
+          "asset_management": "AUM reksa dana saham turun 40%. Redemption besar-besaran oleh investor retail.",
+          "banking": "Penyaluran kredit melambat, NPL naik, OJK mengeluarkan kebijakan restrukturisasi kredit.",
+          "real_estate": "Penjualan properti terhenti selama PSBB. Developer menangguhkan semua kegiatan pemasaran."
+        },
+        "lessons": "Saat krisis sistemik, korelasi antar aset mendekati 1. Diversifikasi portofolio biasa tidak efektif. Likuiditas adalah kuncinya."
+      },
+      {
+        "id": "coal_price_boom_2022",
+        "topic": "komoditas",
+        "sentiment": "positive",
+        "title": "Harga Batu Bara Tembus USD 400/ton — Super Cycle Komoditas",
+        "description": "Harga batu bara Newcastle melonjak ke USD 400/ton pada September 2022, tertinggi sepanjang sejarah, didorong oleh larangan impor batu bara Rusia oleh Eropa.",
+        "context": "Konflik Rusia-Ukraina membuat Eropa mencari alternatif pasokan energi. Indonesia sebagai eksportir batu bara terbesar dunia menjadi primadona.",
+        "key_impacts": {
+          "mining": "Pendapatan eksportir batu bara Indonesia melonjak 3-4x lipat. PTBA, Adaro, Indo Tambangraya mencetak laba rekor.",
+          "government": "Penerimaan pajak dan royalti dari sektor pertambangan melonjak signifikan, menopang surplus APBN.",
+          "transportation_logistics": "Volume angkutan batu bara melonjak. Tarif freight meningkat. Pelabuhan tersibuk dalam sejarah.",
+          "oil_gas_energy": "Kenaikan harga energi global berdampak positif ke sektor hulu migas."
+        },
+        "lessons": "Siklus komoditas sangat berpengaruh ke ekonomi Indonesia sebagai negara berbasis sumber daya. Windfall harus dikelola dengan bijak untuk stabilisasi."
+      },
+      {
+        "id": "us_china_trade_war_tariff_2025",
+        "topic": "geopolitik",
+        "sentiment": "negative",
+        "title": "Tarif Trump 2025 — Eskalasi Perang Dagang AS-China",
+        "description": "Amerika Serikat memberlakukan tarif impor hingga 145% untuk produk China. China membalas dengan tarif 125% untuk produk AS. Perdagangan global terguncang.",
+        "context": "Pemerintahan Trump menerapkan kebijakan tarif agresif sebagai bagian dari reshoring industri ke AS. Ketidakpastian global meningkat tajam.",
+        "key_impacts": {
+          "manufacturing": "Indonesia menjadi alternatif bagi manufaktur yang keluar dari China (China+1). FDI manufaktur ke Indonesia meningkat.",
+          "technology": "Rantai pasok elektronik global terganggu. Akses ke chip dan komponen tertentu terbatas.",
+          "transportation_logistics": "Rerouting rantai pasok global meningkatkan permintaan logistik Indonesia sebagai hub.",
+          "oil_gas_energy": "Ketidakpastian permintaan global menekan harga minyak, namun volatilitas meningkat."
+        },
+        "lessons": "Geopolitik menciptakan disruption dan peluang sekaligus. Indonesia harus proaktif positioning sebagai alternatif manufaktur dan hub logistik."
+      },
+      {
+        "id": "gdp_growth_slowdown_q3_2023",
+        "topic": "pertumbuhan_ekonomi",
+        "sentiment": "negative",
+        "title": "Pertumbuhan GDP Indonesia Melambat ke 4,94% — Di Bawah Ekspektasi",
+        "description": "Badan Pusat Statistik (BPS) mengumumkan pertumbuhan GDP Q3 2023 sebesar 4,94% YoY, melambat dari 5,17% di Q2 2023, dan di bawah konsensus 5,1%.",
+        "context": "Perlambatan ekspor komoditas, normalisasi konsumsi pasca-pandemi, dan dampak kenaikan suku bunga mulai terasa.",
+        "key_impacts": {
+          "banking": "Pertumbuhan kredit melambat ke 9% dari target 10-12%. Bank-bank merevisi target kredit.",
+          "retail_ecommerce": "Volume penjualan tumbuh melambat. GMV e-commerce tumbuh di bawah ekspektasi.",
+          "construction": "Proyek swasta baru yang diputuskan turun, namun proyek pemerintah masih berjalan.",
+          "human_resources": "Hiring freeze di beberapa perusahaan besar. Pertumbuhan lapangan kerja formal melambat."
+        },
+        "lessons": "Pertumbuhan di bawah 5% masih relatif solid untuk ukuran global, tetapi sinyal perlambatan perlu diantisipasi dengan penyesuaian strategi bisnis."
+      },
+      {
+        "id": "trade_surplus_steady_2023",
+        "topic": "perdagangan",
+        "sentiment": "positive",
+        "title": "Neraca Perdagangan Indonesia Surplus 42 Bulan Berturut-turut",
+        "description": "Indonesia membukukan surplus neraca perdagangan selama 42 bulan berturut-turut hingga Oktober 2023, didukung oleh ekspor komoditas yang masih kuat dan hilirisasi nikel.",
+        "context": "Program hilirisasi nikel pemerintah menghasilkan ekspor produk bernilai tambah tinggi (nickel pig iron, ferronickel) yang menggeser ekspor bijih nikel mentah.",
+        "key_impacts": {
+          "mining": "Industri pengolahan nikel domestik tumbuh pesat. Investasi smelter nikel melonjak.",
+          "manufacturing": "Kawasan industri berbasis nikel dan stainless steel berkembang. FDI manufaktur meningkat.",
+          "transportation_logistics": "Volume ekspor produk bernilai tambah tinggi mendorong utilisasi pelabuhan dan logistik.",
+          "government": "Penerimaan devisa dari ekspor meningkat, mendukung nilai tukar rupiah dan cadangan devisa."
+        },
+        "lessons": "Hilirisasi komoditas adalah strategi jangka panjang yang terbukti efektif. Meski ada tekanan dari negara importir, nilai tambah yang tercipta signifikan."
+      },
+      {
+        "id": "mass_layoff_tech_2023",
+        "topic": "ketenagakerjaan",
+        "sentiment": "negative",
+        "title": "PHK Massal di Startup Teknologi Indonesia 2023",
+        "description": "Lebih dari 10.000 karyawan startup teknologi Indonesia terkena PHK sepanjang 2023, termasuk dari Tokopedia, Shopee, GoTo, dan berbagai startup tahap lanjut.",
+        "context": "Funding winter startup global berdampak ke valuasi dan operasional startup Indonesia. Tekanan untuk mencapai profitabilitas lebih cepat.",
+        "key_impacts": {
+          "human_resources": "Permintaan rekrutmen dari sektor teknologi turun tajam. Layanan outplacement dan reskilling meningkat.",
+          "retail_ecommerce": "Efisiensi SDM di e-commerce besar menekan pertumbuhan layanan. Namun GMV masih tumbuh.",
+          "banking": "Kualitas kredit konsumer eksposur ke karyawan startup berpotensi memburuk.",
+          "technology": "Konsolidasi industri: perusahaan yang survive keluar lebih kuat. Talent tersedia di pasar."
+        },
+        "lessons": "Siklus startup sangat terkait dengan siklus pendanaan global. Perusahaan yang terlalu bergantung pada pertumbuhan tanpa profit path rentan saat kondisi berubah."
+      },
+      {
+        "id": "property_market_recovery_2024",
+        "topic": "properti",
+        "sentiment": "positive",
+        "title": "Pasar Properti Indonesia Pulih — Penjualan Naik 23% di 2024",
+        "description": "Penjualan properti residensial Indonesia meningkat 23% YoY pada 2024, didorong oleh program insentif PPN DTP, penurunan suku bunga KPR, dan peningkatan kepercayaan konsumen.",
+        "context": "Pemerintah memperpanjang insentif PPN Ditanggung Pemerintah (DTP) untuk properti harga di bawah Rp 2 miliar. Suku bunga KPR turun ke kisaran 7-9%.",
+        "key_impacts": {
+          "real_estate": "Volume penjualan rumah tapak dan apartemen naik signifikan. Developer besar kembali agresif meluncurkan proyek.",
+          "banking": "KPR tumbuh 15% YoY. Kualitas portofolio KPR masih sangat baik.",
+          "construction": "Permintaan material bangunan dan jasa konstruksi meningkat. Kontraktor perumahan kewalahan.",
+          "manufacturing": "Industri bahan bangunan (semen, baja, keramik) menikmati peningkatan permintaan signifikan."
+        },
+        "lessons": "Stimulus fiskal (insentif pajak) dan moneter (suku bunga rendah) yang berjalan bersama sangat efektif mendorong pemulihan sektor properti."
+      }
+    ]
+  }
